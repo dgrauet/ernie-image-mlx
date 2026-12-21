@@ -1,7 +1,7 @@
 """Dataclass configs that mirror ERNIE-Image's `config.json` files verbatim.
 
 Defaults come from the reference checkpoint — do NOT override without cross-checking
-against the oracle JSONs. Wrong defaults silently ruin inference (see CLAUDE.md trap list).
+against the oracle JSONs. Wrong defaults silently ruin inference (see AGENTS.md trap list).
 """
 
 from __future__ import annotations
