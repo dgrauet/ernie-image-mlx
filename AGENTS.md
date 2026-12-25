@@ -188,6 +188,10 @@ They run on pull requests that change code, and with the full matrix on release 
 weekly and on demand (`gh workflow run CI`); they are skipped on draft PRs, docs-only
 changes and pushes to `main`. Policy: `.github/scripts/ci-plan.sh`.
 
+The check `tests passed` sums up the macOS jobs under a fixed name: it passes when the plan
+job succeeded and the tests succeeded or were skipped by it. Branch protection must require
+this check, never the matrix job, whose name changes when it is skipped.
+
 The repository owner can replace the macOS job of a pull request by a local run: when the
 head commit carries a successful `local/macos (<python>)` status from the owner's account
 for every Python version of the matrix, the plan job skips it. The status comes from
