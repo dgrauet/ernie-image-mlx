@@ -91,3 +91,21 @@ jobs:
         with:
           fetch-depth: 0
       - uses: wagoid/commitlint-github-action@v6
+
+  # The one check branch protection requires for the macOS jobs: a matrix job reports
+  # another name when the plan skips it, so it can't be required itself. Passes when
+  # the plan succeeded and the macOS jobs succeeded or were skipped by it.
+  tests-passed:
+    name: tests passed
+    needs: [plan, test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the plan and the macOS jobs
+        env:
+          PLAN: ${{ needs.plan.result }}
+          TESTS: ${{ needs.test.result }}
+        run: |
+          echo "plan: $PLAN, tests: $TESTS"
+          [[ "$PLAN" == "success" ]] || exit 1
+          case "$TESTS" in success|skipped) ;; *) exit 1 ;; esac
